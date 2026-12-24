@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>Christmas in Code | Onschool Bootcamp</title>
+<meta name="viewport" content="width=device-width">
+<canvas width="1800" height="1580" style="position:fixed;inset:0;
+width:100%;height:100%;object-fit:contain;background:black">
+</canvas><script> // Inspired by thedesignely/christmas-tree-in-text
+const c=document.querySelector("canvas").getContext("2d")
+c.scale(2,2); c.fillRect(0,0,900,790); c.textAlign="center"
+c.textBaseline="middle"; const {sin,cos,PI,min,abs,floor,round}=Math
+function n(a,b,s){
+  let x=a*374761393+b*668265263+s*1274126177-955862979
+  x=Math.imul(x^x>>>13,1274126177); return ((x^x>>>16)>>>0)/2**32 }
+const W=[3,7,11,13,17,20,23,33,41,40,41,55,66,66,71,75,87,89,
+  100,85,84,106,121,112,112,110.2,129,138,151,140,131,133,151,
+  170,167,149,167,175,176,180,167.3,159,179,187,180,182.5,197.8,
+  223,238,248,261,264,255.8,241,258,270,269,259,260,250,271,
+  292,293,309,296,305,325,330.3,318.6,304,207,43,38]
+let A="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+AA00117744TVWXYZKMNQ"
+let G="315B3A 3C7548 478B55 4B975D 59A86A 66B475 7BC286 90AD96".split(" ")
+c.font='bold 9.5px "DejaVu Sans Mono",Consolas,"Liberation Mono",monospace'
+for(let r=1;r<W.length;r++){
+  let w=W[r], gap=i=>(2*n(r,i,8)-1)*w
+  let d=sin(r*.57)*min(w/10,9)+sin(r*.19)*min(w/10,12)
+  let a=w>75&&n(r,5,7)<.61?4+13*n(r,4,6):0
+  let b=w>170&&n(r,6,7)<.45?3+15*n(r,5,6):0
+  for(let j=-56;j<=56;j++){ let x=j*6.75, t=abs(x-d), v=n(r,j,41)
+    let p=t>w ? .11*(r>6)*(1-(t-w)/36) : min(.98,1.88-1.25*t/w)
+    if(abs(x-gap(15))<a||abs(x-gap(16))<b)p*=.13
+    if(n(r,j,3)>p)continue
+    let g=G[floor(6*v+2*n(floor(r/2),floor(j/3),51))]
+    c.fillStyle="#"+(v<.12?"BDBDBD":v<.15?"D7DBD5":g)
+    c.fillText(A[floor(n(r,j,9)*A.length)],450+x,122+r*8.65) }}
+c.fillStyle="#74B582"; c.fillText("2",458,122)
+const font='px "Courier New",monospace'
+c.font="bold 11"+font; c.fillStyle="white"
+for(let i=0;i<10;i++){ let a=i*PI/5, r=i%2?17:46
+  c.lineTo(450+r*sin(a),71-r*cos(a)) }
+for(let y=25;y<=111;y+=6.2)for(let x=409;x<=491;x+=6.8)
+  if(c.isPointInPath(2*x,2*y))
+    c.fillText(n(round(x*10),round(y*10),2)>.28?"*":"+",x,y)
+c.font="bold 10"+font
+for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+  let a=i*PI/4+.18, r=52+j*9
+  c.fillText(j===1?"·":".",450+r*cos(a),71+r*sin(a)*.62) }
+for(let i=0;i<105;i++){ c.fillStyle="#70ef88"
+  let x=n(i,15,5)*900, y=n(i,66,6)*790, w=W[round((y-122)/8.65)]||0
+  if(Math.hypot(x-450,y-71)<94||w&&abs(x-450)<w+26)continue
+  c.globalAlpha=.21+.38*n(i,7,9); c.font=(6+7*n(i,92,7))+font
+  c.fillText(i%11===0?"\u2727":i%4===0?"+":"·",x,y) }</script>
