@@ -2,18 +2,18 @@
 
 A festive Christmas tree built with HTML, JavaScript and Canvas API.
 
-## 💻 Live Demo
+##Live Demo
 [Experience Christmas in Code](https://christmas-at-onschool-bootcamp.netlify.app)
 
-## 🛠️ Technologies
+## Technologies
 - HTML5
 - JavaScript
 - Canvas API
 
-## 🚀 Getting Started
+## Getting Started
 Download `index.html` and open it in your browser.
 
-## 💡 Credits
+## Credits
 Inspired by thedesignely/christmas-tree-in-text.
 
 ---
